@@ -13,9 +13,9 @@
                 <option value="DPL">DPL</option>
             </select>
             <br><br>
-            Asunto: <input type="text" name="asunto"><br>
+            Asunto: <input type="text" name="asunto" maxlength="50"><br>
             <br>
-            Descripción: <textarea name="desc"></textarea>
+            Descripción: <textarea name="desc" maxlength="300"></textarea>
             <br><br>
             <input type="submit">
         </form>
