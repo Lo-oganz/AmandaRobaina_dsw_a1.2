@@ -2,9 +2,7 @@
     <body>
         <?php 
             
-            $email = $_POST["email"];
             function validar_formato_email($email) {
-                global $errores;
                 if (filter_var($email, FILTER_VALIDATE_EMAIL)) {
                     return true;
                 } if ($email === '') {
@@ -14,8 +12,7 @@
                 }
             }
             
-
-            $asignatura = $_POST["asignatura"];
+            
             $listaasignaturas = array('DEW', 'DOR', 'A10', 'DSW', 'DPL');
             function validar_asignatura($asignatura) {
                 global $listaasignaturas;
@@ -28,21 +25,21 @@
             }
             
 
-            $asunto = $_POST["asunto"];
+            
             function validar_largoynumeros_asunto($asunto) {
                 if ($asunto === '') {
                     return "Especifica un asunto";
                 } if (mb_strlen($asunto) > 50) {
                     return "El asunto supera los 50 caracteres";
                 } if (is_numeric($asunto)) {
-                    return "No puede usar números en el asunto";
+                    return "No puede usar solo números en el asunto";
                 } else {
                     return true;
                 }
             }
                         
 
-            $descripcion = $_POST["desc"];
+            
             function validar_largo_descripcion($descripcion) {
                 if (mb_strlen($descripcion) > 300) {
                     return "La descripción supera los 300 caracteres";
@@ -53,7 +50,10 @@
                 }
             }
 
-            $temas = $_POST["temas"] ?? [];
+        
+            //https://www.reddit.com/r/PHPhelp/comments/13s13p8/htmlspecialchars0_for_arrays_from_forms
+            //En esa página tiene varias formas de validar un array por ataques XSS, pero voy a pasarlo a string y asegurarlo.
+            
             function validar_temas($temas) {
                 if (!is_array($temas)) {
                     return "Debes seleccionar entre 1 y 3 temas.";

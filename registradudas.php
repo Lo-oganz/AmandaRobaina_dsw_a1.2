@@ -1,9 +1,22 @@
 <html>
     <body>
         <?php 
+            //Esto es para cualquiera que quiera entrar de forma ilegal a este fichero, es decir,
+            //quien quiera entrar poniendo el nombre del fichero en la web o algo similar.
+            if ($_SERVER["REQUEST_METHOD"] !== "POST") {
+                exit("Acceso no permitido");
+            }
 
             //Con esta línea llamanos al fichero de validaciones para luego llamar a sus respectivas funciones.
             require_once __DIR__ . '/includes/validaciones.php';
+            
+            $postget = $_SERVER['REQUEST_METHOD'] === 'POST' ? $_POST : $_GET;
+
+            $email = htmlspecialchars(trim($postget["email"]));
+            $asignatura = htmlspecialchars(trim($postget["asignatura"]));
+            $asunto = htmlspecialchars(trim($postget["asunto"]));
+            $descripcion = htmlspecialchars(trim($postget["desc"]));
+            $temas = array_map('htmlspecialchars', $postget["temas"] ?? []);
 
             //Aquí vamos guardando las respuestas de cada función en el array de errores para mostrarlo al final.
             $errores = [];
