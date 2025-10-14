@@ -1,36 +1,42 @@
 <html>
     <body>
         <?php 
+
+            //Con esta línea llamanos al fichero de validaciones para luego llamar a sus respectivas funciones.
+            require_once __DIR__ . '/includes/validaciones.php';
+
+            //Aquí vamos guardando las respuestas de cada función en el array de errores para mostrarlo al final.
             $errores = [];
-            $email = $_POST["email"];
-            if (filter_var($email, FILTER_VALIDATE_EMAIL)) {
-            } else {
-                array_push($errores, "El correo no es válido.");
+            $err = validar_formato_email($email);
+            if ($err !== true){
+                $errores['email'] = $err;
             }
-
-            $asignatura = $_POST["asignatura"];
-            $listaasignaturas = array('DEW', 'DOR', 'A10', 'DSW', 'DPL');
-
-            if(in_array($asignatura, $listaasignaturas)){
+            $err = validar_asignatura($asignatura);
+            if ($err !== true){
+                $errores['asignatura'] = $err;
             }
-            else{
-                array_push($errores, "No es una asignatura válida.");
+            $err = validar_largoynumeros_asunto($asunto);
+            if ($err !== true){
+                $errores['asunto'] = $err;
             }
-
-            $asunto = $_POST["asunto"];
-
-            if (preg_match('~[0-9]+~', $asunto)) {
-                array_push($errores, "No puedes poner números en el asunto.");
+            $err = validar_largo_descripcion($descripcion);
+            if ($err !== true){
+                $errores['desc'] = $err;
             }
-
-            $descripcion = $_POST["desc"];
-
-            $contenido = '"'.$email.'";"'.$asignatura.'";"'.$asunto.'";"'.$descripcion.'";'."\n";
-            file_put_contents("data/dudas.csv", $contenido, FILE_APPEND | LOCK_EX);
-
+            
+            //Si está vacío el array de errores, se guarda la duda en el .csv.
+            if (empty($errores)) {
+                $contenido = '"'.$email.'";"'.$asignatura.'";"'.$asunto.'";"'.$descripcion.'";'."\n";
+                file_put_contents("data/dudas.csv", $contenido, FILE_APPEND | LOCK_EX);
+            }
+            
+            //
             if(count($errores)>0) {
                 foreach($errores as $error) {?>
-                    <li><?= htmlspecialchars($error, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></li><br>
+                    <li>
+                        <?= htmlspecialchars($error, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>
+                    </li>
+                    <br>
                     <?php
                 }
                 ?>
