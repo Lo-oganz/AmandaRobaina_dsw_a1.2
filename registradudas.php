@@ -23,10 +23,15 @@
             if ($err !== true){
                 $errores['desc'] = $err;
             }
-            
+            $err = validar_temas($temas);
+            if ($err !== true) {
+                $errores['temas'] = $err;
+            }
+
             //Si está vacío el array de errores, se guarda la duda en el .csv.
             if (empty($errores)) {
-                $contenido = '"'.$email.'";"'.$asignatura.'";"'.$asunto.'";"'.$descripcion.'";'."\n";
+                $temas_string = implode(",", $temas);
+                $contenido = '"'.$email.'";"'.$asignatura.'";"'.$asunto.'";"'.$descripcion.'";"'.$temas_string.'"'."\n";
                 file_put_contents("data/dudas.csv", $contenido, FILE_APPEND | LOCK_EX);
             }
             

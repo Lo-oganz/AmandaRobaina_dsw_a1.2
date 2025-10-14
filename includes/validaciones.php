@@ -52,6 +52,21 @@
                     return true;
                 }
             }
+
+            $temas = $_POST["temas"] ?? [];
+            function validar_temas($temas) {
+                if (!is_array($temas)) {
+                    return "Debes seleccionar entre 1 y 3 temas.";
+                }
+                $count = count($temas);
+                if ($count < 1) {
+                    return "Selecciona al menos 1 tema.";
+                }
+                if ($count > 3) {
+                    return "No puedes seleccionar más de 3 temas.";
+                }
+                return true;
+            }
         
         ?>
     </body>
